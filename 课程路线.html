@@ -1,0 +1,71 @@
+<!doctype html><html lang=zh><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>学习路线 · 数学/物理/方法论课程</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Microsoft YaHei',sans-serif;background:#f4f6fb;color:#1f2937;line-height:1.7}
+header{background:linear-gradient(120deg,#7c3aed,#1e3a8a);color:#fff;padding:22px 18px}
+header h1{margin:0;font-size:20px}header p{margin:6px 0 0;font-size:13px;opacity:.92}header a{color:#fde68a}
+.wrap{max-width:880px;margin:0 auto;padding:18px}
+h2{font-size:17px;border-left:5px solid #7c3aed;padding-left:10px;margin:26px 0 10px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 2px #0000000d}
+.card h3{margin:0 0 6px;font-size:15px}
+.tag{display:inline-block;font-size:11px;color:#fff;background:#059669;border-radius:999px;padding:1px 8px;margin-left:6px}
+.tag.free{background:#059669}.tag.cou{background:#2563eb}
+a{color:#1d4ed8}ul{margin:6px 0;padding-left:22px}li{margin:3px 0}
+.step{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:10px 14px;margin:6px 0}
+.step b{color:#6d28d9}
+.note{font-size:13px;color:#6b7280}
+.pill{font-size:12px;background:#fef3c7;border:1px solid #fde68a;border-radius:8px;padding:1px 8px}
+</style></head><body>
+<header><div class="wrap" style="padding:0"><h1>🎓 学习路线 · 数学 / 物理 / 方法论</h1>
+<p>数学弱友好 · 直觉优先 · 免费优先 · 对口取能+海洋机器人 &nbsp;|&nbsp; <a href="学习卡.html">← 回本质卡</a> · <a href="方法地图.html">方法地图</a></p></div></header>
+<div class="wrap">
+
+<p class=note>原则:<b>直觉优先、按需学(用到哪学哪)、能外包给软件的不深推</b>。配合 <a href="学习卡.html">学习卡.html</a> 查阅 + <code>论文精炼.apkg</code> 记忆。</p>
+
+<h2>① 三个免费"顶梁柱"(数学弱第一站)</h2>
+<div class="card"><h3>3Blue1Brown <span class="tag free">免费·YouTube</span></h3>
+线性代数 / 微积分 / 微分方程 / 傅里叶 的<b>本质直觉</b>(动画)。看不懂公式?先看它。<br>
+<span class=note>《线性代数的本质》《微积分的本质》《微分方程》《傅里叶变换》</span></div>
+<div class="card"><h3>Steve Brunton「Eigensteve」 <span class="tag free">免费·YouTube</span></h3>
+工程师视角、最贴你方向:
+<ul><li><a href="https://www.youtube.com/@Eigensteve">频道主页</a></li>
+<li><a href="https://faculty.washington.edu/sbrunton/me565/">工程数学 ME564 / ME565</a>(ODE/PDE/变换)</li>
+<li><a href="https://www.classcentral.com/course/youtube-fourier-analysis-80314">Fourier Analysis 8 小时系列</a>(傅里叶/FFT 最强直觉)</li>
+<li>Control Bootcamp(控制)、Differential Equations & Dynamical Systems、线代/SVD</li></ul></div>
+<div class="card"><h3>Sanjoy Mahajan <span class="tag free">免费·MIT</span></h3>
+《Street-Fighting Mathematics》+《The Art of Insight in Science and Engineering》。<br>
+<b>量纲分析 + 标度律 + 估算</b> = 你"数学弱也能校核论文"的超能力(和你已有的工具箱一脉相承)。</div>
+
+<h2>② 系统课(Coursera · 带练习/证书;白嫖看对应 YouTube 即可)</h2>
+<div class="card"><h3>HKUST · Chasnov《Mathematics for Engineers》专项 <span class="tag cou">Coursera</span><span class="tag free">讲义/视频免费</span></h3>
+<b>最推荐的系统路径</b>(顺序学):
+<ul>
+<li><a href="https://www.coursera.org/learn/matrix-algebra-engineers">Matrix Algebra for Engineers</a>(线性代数)</li>
+<li><a href="https://www.coursera.org/learn/differential-equations-engineers">Differential Equations for Engineers</a>(微分方程,含傅里叶级数/正规模态)</li>
+<li>Vector Calculus for Engineers(向量微积分)</li>
+<li><a href="https://www.coursera.org/learn/numerical-methods-engineers">Numerical Methods for Engineers</a>(数值方法,教 MATLAB)</li>
+<li><b>Capstone:绕圆柱流动的 CFD</b> —— 几乎就是你的 FIV 入门!</li></ul>
+<span class=note>总览:<a href="https://www.coursera.org/specializations/mathematics-engineers">Specialization</a> · <a href="https://www.math.hkust.edu.hk/~machas/?menu=1">Chasnov 免费讲义/视频主页</a></span></div>
+<div class="card"><h3>按需补充 <span class="tag cou">Coursera</span></h3>
+<ul><li>Andrew Ng《Machine Learning Specialization》—— 用到 ANN 预测时</li>
+<li>Magnus Egerstedt《Control of Mobile Robots》—— 机器人方向</li></ul></div>
+
+<h2>③ 你的"最短必学路径"(先这 6 个就够用)</h2>
+<div class="step"><b>1. 量纲分析 + 标度律</b>(Mahajan)→ 立刻能校核论文数据(P∝U³)。</div>
+<div class="step"><b>2. 微分方程·质量-弹簧-阻尼 + 共振</b>(Chasnov DE / 3B1B)→ 振动取能的根。</div>
+<div class="step"><b>3. 傅里叶 / FFT</b>(Brunton 傅里叶 / 3B1B)→ 自供能传感、信号。</div>
+<div class="step"><b>4. 线性代数 / 本征值</b>(3B1B 线代 / Chasnov 矩阵)→ 模态、多体、固有频率。</div>
+<div class="step"><b>5. 复阻抗 / 阻抗匹配</b>(MIT 6.002 / Khan)→ TENG 功率管理命门。</div>
+<div class="step"><b>6. 流体直觉:雷诺数 / 卡门涡街 / CFD 概念</b>(Chasnov Capstone / Brunton)→ FIV 主线。</div>
+
+<h2>④ 可"外包给软件"、不必深推的</h2>
+<div class="card"><span class=pill>会用即可</span> Cummins 方程 / 卷积 / 状态空间化、FEM / BEM、CFD 数值离散、多体雅可比约束、摄动 / 谐波平衡 →
+交给 <b>COMSOL / AQWA / MATLAB</b>;你只需懂"它在算什么、有什么局限"。判据见本质卡《是否有必要学》三问。</div>
+
+<p class=note style="margin-top:24px">来源:
+<a href="https://www.coursera.org/specializations/mathematics-engineers">Mathematics for Engineers Specialization</a> ·
+<a href="https://www.coursera.org/learn/differential-equations-engineers">DE for Engineers</a> ·
+<a href="https://www.coursera.org/instructor/jeffchasnov">Chasnov</a> ·
+<a href="https://www.youtube.com/@Eigensteve">Steve Brunton</a> ·
+<a href="https://faculty.washington.edu/sbrunton/me565/">ME565</a></p>
+</div></body></html>

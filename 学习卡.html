@@ -1,0 +1,379 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文精炼 · 本质卡</title>
+<style>
+:root{--phy:#2563eb;--mat:#7c3aed;--met:#059669;--bi:#dc2626;--bj:#d97706;--bl:#6b7280}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Microsoft YaHei',Segoe UI,sans-serif;background:#f4f6fb;color:#1f2937;line-height:1.6}
+header{background:linear-gradient(120deg,#1e3a8a,#6d28d9);color:#fff;padding:22px 18px}
+header h1{margin:0;font-size:21px}header p{margin:6px 0 0;opacity:.9;font-size:13px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.bar{position:sticky;top:0;background:#f4f6fbee;backdrop-filter:blur(6px);padding:12px 0;z-index:9;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input{flex:1;min-width:180px;padding:9px 12px;border:1px solid #d1d5db;border-radius:10px;font-size:14px}
+.chip{cursor:pointer;border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;user-select:none}
+.chip.on{background:#111827;color:#fff;border-color:#111827}
+.cnt{font-size:12px;color:#6b7280;margin-left:auto}
+.tools{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin:10px 0}
+.tools summary{cursor:pointer;font-weight:700;font-size:15px}
+.calc{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}
+.calc .box{flex:1;min-width:280px;background:#f9fafb;border-radius:12px;padding:12px}
+.calc h4{margin:0 0 8px}.calc label{font-size:13px;display:block;margin:8px 0 2px;color:#374151}
+.calc input[type=range]{width:100%}
+.out{font-size:22px;font-weight:800;margin-top:8px}.hint{font-size:12px;color:#6b7280}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-top:8px}
+.card{background:#fff;border:1px solid #e5e7eb;border-left:5px solid var(--bl);border-radius:12px;padding:13px 15px;cursor:pointer;transition:.15s;box-shadow:0 1px 2px #0000000d}
+.card:hover{box-shadow:0 6px 18px #0000001a;transform:translateY(-1px)}
+.card.t-必学{border-left-color:var(--bi)}.card.t-建议{border-left-color:var(--bj)}.card.t-了解{border-left-color:var(--bl)}
+.bz{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;color:#fff}
+.pill.d-物理{background:var(--phy)}.pill.d-数学{background:var(--mat)}.pill.d-方法论{background:var(--met)}
+.pill.t-必学{background:var(--bi)}.pill.t-建议{background:var(--bj)}.pill.t-了解{background:var(--bl)}
+.topic{font-size:12px;color:#6b7280;margin-left:auto}
+.q{font-weight:700;margin:9px 0 0;font-size:15px}
+.a{display:none;margin-top:9px;padding-top:9px;border-top:1px dashed #e5e7eb;font-size:14px;color:#374151}
+.card.open .a{display:block}
+.q::after{content:" ▸";color:#9ca3af}.card.open .q::after{content:" ▾"}
+</style></head><body>
+<header><div class="wrap" style="padding:0"><h1>📘 论文精炼 · 本质卡</h1>
+<p>点开看答案 · 按 领域/必要性 筛选 · 搜索关键词 · 下方有互动校核工具 &nbsp;|&nbsp; 21物理 · 26数学 · 11方法论 &nbsp;|&nbsp; <a href="方法地图.html" style="color:#fde68a">🗺️方法地图</a> · <a href="课程路线.html" style="color:#fde68a">🎓课程路线</a></p></div></header>
+<div class="wrap">
+<div class="bar">
+ <input id="q" placeholder="🔍 搜索:卡门 / 阻抗 / 标度律 / 卡诺…" oninput="flt()">
+ <span id="gd"><span class="chip on" data-d="全部" onclick="setD(this)">全部领域</span><span class="chip" data-d="物理" onclick="setD(this)">物理</span><span class="chip" data-d="数学" onclick="setD(this)">数学</span><span class="chip" data-d="方法论" onclick="setD(this)">方法论</span></span>
+ <span id="gt"><span class="chip on" data-t="全部" onclick="setT(this)">全部</span><span class="chip" data-t="必学" onclick="setT(this)">★必学</span><span class="chip" data-t="建议" onclick="setT(this)">☆建议</span><span class="chip" data-t="了解" onclick="setT(this)">·了解</span></span>
+ <span class="chip" id="cc" onclick="tc()" style="border-color:#dc2626;color:#dc2626">★只看终身核心</span>
+ <span class="cnt" id="cnt"></span>
+</div>
+
+<details class="tools" open><summary>🧮 互动校核工具(数学弱也能一眼判断论文数据靠不靠谱)</summary>
+<div class="calc">
+ <div class="box"><h4>流体取能功率 P≈½ρU³·A·Cp</h4>
+  <label>流速 U = <span id="uv">0.5</span> m/s</label><input type="range" id="u" min="0.1" max="3" step="0.05" value="0.5" oninput="pw()">
+  <label>迎流面积 A = <span id="av">0.05</span> m²</label><input type="range" id="a" min="0.005" max="1" step="0.005" value="0.05" oninput="pw()">
+  <label>功率系数 Cp = <span id="cv">0.3</span></label><input type="range" id="cp" min="0.05" max="0.59" step="0.01" value="0.3" oninput="pw()">
+  <div class="out" id="pout"></div><div class="hint">★记住:U 是三次方——流速翻倍,功率约 ×8。拿它估一估,和论文报的差 1 个数量级以内才正常。</div></div>
+ <div class="box"><h4>雷诺数 Re = ρUL/μ(水)</h4>
+  <label>流速 U = <span id="u2v">0.5</span> m/s</label><input type="range" id="u2" min="0.02" max="3" step="0.02" value="0.5" oninput="re()">
+  <label>特征尺寸 L = <span id="lv">0.1</span> m</label><input type="range" id="l" min="0.005" max="1" step="0.005" value="0.1" oninput="re()">
+  <div class="out" id="reout"></div><div class="hint" id="rehint"></div></div>
+</div></details>
+
+<details class="tools"><summary>📈 互动公式演示(拖滑块,看曲线变 —— 把抽象公式变成直觉)</summary>
+<div class="calc">
+ <div class="box"><h4>① 共振曲线:振幅放大 vs 频率比</h4>
+  <canvas id="c1" width="320" height="160" style="max-width:100%;background:#fff;border:1px solid #eee;border-radius:6px"></canvas>
+  <label>阻尼比 ζ = <span id="zv">0.10</span></label><input type="range" id="z" min="0.02" max="1" step="0.01" value="0.1" oninput="d1()">
+  <div class="hint">峰在 频率比≈1(共振);ζ越小→峰越尖越高、带宽越窄——这就是"低频宽带难"。</div></div>
+ <div class="box"><h4>② 卡诺效率上限 vs 温差</h4>
+  <canvas id="c2" width="320" height="160" style="max-width:100%;background:#fff;border:1px solid #eee;border-radius:6px"></canvas>
+  <label>冷端温度 T_c = <span id="tcv">4</span> °C</label><input type="range" id="tc" min="0" max="25" step="1" value="4" oninput="d2()">
+  <div class="hint">海洋温差~20°C(虚线)时上限仅~7%;曲线告诉你"温差小→效率天生低"。</div></div>
+ <div class="box"><h4>③ 阻抗匹配:负载功率 vs 负载电阻</h4>
+  <canvas id="c3" width="320" height="160" style="max-width:100%;background:#fff;border:1px solid #eee;border-radius:6px"></canvas>
+  <div class="hint">峰恰在 负载电阻=内阻(虚线,横轴对数)——最大功率传输。TENG内阻~MΩ→负载也得很大才不浪费。</div></div>
+</div></details>
+
+<div class="grid" id="grid">
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="1" data-x="量纲分析(白金汉π定理) 不会推导,怎么用量纲判断公式/数据对错、甚至反推公式形状? 本质:&#x27;单位必须一致&#x27;——用它查错、估量级、反推公式骨架。
+公式:把n个变量按单位拼成无量纲组π(白金汉π定理);等式两边量纲相等。
+直觉:不知道系数也能定&#x27;谁乘谁、几次方&#x27;。
+场景:核对 p=½ρu³a 单位是不是w;teng功率密度单位。
+怎么学:mahajan《street-fighting mathematics》(mit ocw,免费)。
+权威:https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">量纲分析(白金汉Π定理)</span></div><div class="q">不会推导,怎么用量纲判断公式/数据对错、甚至反推公式形状?</div><div class="a"><b>本质:</b>&#x27;单位必须一致&#x27;——用它查错、估量级、反推公式骨架。<br><b>公式:</b>把n个变量按单位拼成无量纲组Π(白金汉Π定理);等式两边量纲相等。<br><b>直觉:</b>不知道系数也能定&#x27;谁乘谁、几次方&#x27;。<br><b>场景:</b>核对 P=½ρU³A 单位是不是W;TENG功率密度单位。<br><b>怎么学:</b>Mahajan《Street-Fighting Mathematics》(MIT OCW,免费)。<br>权威:<a href="https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/" target="_blank" style="color:#2563eb">https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/</a></div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="1" data-x="标度律/正比推理 &#x27;谁正比于谁、几次方&#x27;为何是数学弱者最强工具? 本质:不求精确解,只看比例关系。
+公式:p∝½ρu³a;力∝u²;f∝√(k/m);弹性波速 c∝√(e/ρ)。
+直觉:流速翻倍→功率约×8。
+场景:估取能器功率/频率上限、一眼查论文数据是否离谱。
+怎么学:mahajan《the art of insight in science &amp; engineering》(免费电子书)。
+权威:https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">标度律/正比推理</span></div><div class="q">&#x27;谁正比于谁、几次方&#x27;为何是数学弱者最强工具?</div><div class="a"><b>本质:</b>不求精确解,只看比例关系。<br><b>公式:</b>P∝½ρU³A;力∝U²;f∝√(k/m);弹性波速 c∝√(E/ρ)。<br><b>直觉:</b>流速翻倍→功率约×8。<br><b>场景:</b>估取能器功率/频率上限、一眼查论文数据是否离谱。<br><b>怎么学:</b>Mahajan《The Art of Insight in Science &amp; Engineering》(免费电子书)。<br>权威:<a href="https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/" target="_blank" style="color:#2563eb">https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/</a></div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="0" data-x="无量纲数 re/st/ur/kc 几个无量纲数分别告诉你什么? 本质:把一堆变量压成一个数,判断流动属于哪种模式。
+公式:re=ρul/μ(惯性/黏性);st=fd/u(甩涡频率);ur=u/(fd)(锁频判据);kc=ut/d。
+直觉:re大=湍流;ur≈5–8进锁频最猛。
+场景:viv/水翼/水轮机选型与跨论文比较。
+怎么学:mit ocw流体力学;chasnov专项capstone(绕圆柱流动)。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">无量纲数 Re/St/Ur/KC</span></div><div class="q">几个无量纲数分别告诉你什么?</div><div class="a"><b>本质:</b>把一堆变量压成一个数,判断流动属于哪种模式。<br><b>公式:</b>Re=ρUL/μ(惯性/黏性);St=fD/U(甩涡频率);Ur=U/(fD)(锁频判据);KC=UT/D。<br><b>直觉:</b>Re大=湍流;Ur≈5–8进锁频最猛。<br><b>场景:</b>VIV/水翼/水轮机选型与跨论文比较。<br><b>怎么学:</b>MIT OCW流体力学;Chasnov专项Capstone(绕圆柱流动)。</div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="1" data-x="常微分方程·质量-弹簧-阻尼 振动取能最核心的方程长啥样?共振怎么来的? 本质:描述&#x27;晃动随时间怎么变&#x27;的最基本方程。
+公式:m ẍ + c ẋ + k x = f(t);固有频率 ωₙ=√(k/m);阻尼比 ζ=c/(2√(km))。
+直觉:激励频率≈ωₙ时共振、振幅最大。
+场景:几乎所有振动/压电/浮体取能器的运动方程。
+怎么学:chasnov《differential equations for engineers》(coursera/youtube);3blue1brown《微分方程》。
+权威:https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">常微分方程·质量-弹簧-阻尼</span></div><div class="q">振动取能最核心的方程长啥样?共振怎么来的?</div><div class="a"><b>本质:</b>描述&#x27;晃动随时间怎么变&#x27;的最基本方程。<br><b>公式:</b>m ẍ + c ẋ + k x = F(t);固有频率 ωₙ=√(k/m);阻尼比 ζ=c/(2√(km))。<br><b>直觉:</b>激励频率≈ωₙ时共振、振幅最大。<br><b>场景:</b>几乎所有振动/压电/浮体取能器的运动方程。<br><b>怎么学:</b>Chasnov《Differential Equations for Engineers》(Coursera/YouTube);3Blue1Brown《微分方程》。<br>权威:<a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/" target="_blank" style="color:#2563eb">https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/</a></div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="1" data-x="傅里叶级数 / fft / 频谱 fft到底在干嘛?为何自供能流速传感离不开它? 本质:把随时间的信号拆成&#x27;含哪些频率&#x27;。
+公式:x(t)=σ[aₙcos(nωt)+bₙsin(nωt)];fft=快速算法。
+直觉:看信号里藏了哪些频率成分;rms才是算平均功率用的值。
+场景:输出电压主频↔甩涡频率↔流速。
+怎么学:brunton《fourier analysis》8小时系列(强推);3blue1brown《傅里叶变换》。
+权威:https://www.youtube.com/@eigensteve" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">傅里叶级数 / FFT / 频谱</span></div><div class="q">FFT到底在干嘛?为何自供能流速传感离不开它?</div><div class="a"><b>本质:</b>把随时间的信号拆成&#x27;含哪些频率&#x27;。<br><b>公式:</b>x(t)=Σ[aₙcos(nωt)+bₙsin(nωt)];FFT=快速算法。<br><b>直觉:</b>看信号里藏了哪些频率成分;RMS才是算平均功率用的值。<br><b>场景:</b>输出电压主频↔甩涡频率↔流速。<br><b>怎么学:</b>Brunton《Fourier Analysis》8小时系列(强推);3Blue1Brown《傅里叶变换》。<br>权威:<a href="https://www.youtube.com/@Eigensteve" target="_blank" style="color:#2563eb">https://www.youtube.com/@Eigensteve</a></div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="1" data-x="线性代数·矩阵·本征值(模态) 多自由度系统/固有频率为何要用矩阵和本征值? 本质:多体系统用矩阵写;本征值=各阶固有频率,本征向量=振型。
+公式:(k − ω²m)φ = 0 → 解出ω(本征值)。
+直觉:复杂结构=若干独立&#x27;单摆&#x27;的叠加。
+场景:多体水动力学、压电梁模态、aqwa的惯性/刚度矩阵。
+怎么学:3blue1brown《线性代数的本质》(直觉首选);chasnov《matrix algebra for engineers》。
+权威:https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">线性代数·矩阵·本征值(模态)</span></div><div class="q">多自由度系统/固有频率为何要用矩阵和本征值?</div><div class="a"><b>本质:</b>多体系统用矩阵写;本征值=各阶固有频率,本征向量=振型。<br><b>公式:</b>(K − ω²M)φ = 0 → 解出ω(本征值)。<br><b>直觉:</b>复杂结构=若干独立&#x27;单摆&#x27;的叠加。<br><b>场景:</b>多体水动力学、压电梁模态、AQWA的惯性/刚度矩阵。<br><b>怎么学:</b>3Blue1Brown《线性代数的本质》(直觉首选);Chasnov《Matrix Algebra for Engineers》。<br>权威:<a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/" target="_blank" style="color:#2563eb">https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/</a></div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="0" data-x="最小二乘 / 回归 / 曲线拟合 怎么用一条曲线最贴近一堆实验点? 本质:让总误差平方最小,拟出曲线/参数。
+公式:min σ(yᵢ−f(xᵢ))²;有理函数拟合(如附加质量aadd(ω))。
+直觉:&#x27;最贴&#x27;=误差平方和最小。
+场景:实验数据拟合、aadd(∞)外推、响应面。
+怎么学:3blue1brown/strang线代;chasnov《numerical methods for engineers》。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">最小二乘 / 回归 / 曲线拟合</span></div><div class="q">怎么用一条曲线最贴近一堆实验点?</div><div class="a"><b>本质:</b>让总误差平方最小,拟出曲线/参数。<br><b>公式:</b>min Σ(yᵢ−f(xᵢ))²;有理函数拟合(如附加质量Aadd(ω))。<br><b>直觉:</b>&#x27;最贴&#x27;=误差平方和最小。<br><b>场景:</b>实验数据拟合、Aadd(∞)外推、响应面。<br><b>怎么学:</b>3Blue1Brown/Strang线代;Chasnov《Numerical Methods for Engineers》。</div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="0" data-x="复阻抗·等效电路·阻抗匹配 为何teng标称功率≠到手功率?最优负载怎么算? 本质:把器件看成&#x27;电源+内阻+电容&#x27;,算最优负载。
+公式:z=r+jx;最大功率传输:负载≈内阻;p=v²rl/((r+rl)²+x²)。
+直觉:负载≈内阻时功率最大;teng内阻~mω→必须匹配。
+场景:teng/压电功率管理(综述§6)。
+怎么学:mit 6.002电路学;khan academy 交/直流电路。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">复阻抗·等效电路·阻抗匹配</span></div><div class="q">为何TENG标称功率≠到手功率?最优负载怎么算?</div><div class="a"><b>本质:</b>把器件看成&#x27;电源+内阻+电容&#x27;,算最优负载。<br><b>公式:</b>Z=R+jX;最大功率传输:负载≈内阻;P=V²RL/((R+RL)²+X²)。<br><b>直觉:</b>负载≈内阻时功率最大;TENG内阻~MΩ→必须匹配。<br><b>场景:</b>TENG/压电功率管理(综述§6)。<br><b>怎么学:</b>MIT 6.002电路学;Khan Academy 交/直流电路。</div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="0" data-x="麦克斯韦方程·位移电流·静电 teng电流&#x27;来自麦克斯韦位移电流&#x27;到底什么意思? 本质:电磁场总规律;&#x27;变化的电场&#x27;本身=位移电流。
+公式:∇·d=ρ(高斯/泊松);位移电流 j_d=∂d/∂t。
+直觉:电荷分离变化→电场变化→等效电流驱动外路。
+场景:teng发电、静电感应。
+怎么学:mit 8.02电磁学;3blue1brown/griffiths(概念直觉)。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">麦克斯韦方程·位移电流·静电</span></div><div class="q">TENG电流&#x27;来自麦克斯韦位移电流&#x27;到底什么意思?</div><div class="a"><b>本质:</b>电磁场总规律;&#x27;变化的电场&#x27;本身=位移电流。<br><b>公式:</b>∇·D=ρ(高斯/泊松);位移电流 J_d=∂D/∂t。<br><b>直觉:</b>电荷分离变化→电场变化→等效电流驱动外路。<br><b>场景:</b>TENG发电、静电感应。<br><b>怎么学:</b>MIT 8.02电磁学;3Blue1Brown/Griffiths(概念直觉)。</div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="1" data-x="微积分直觉(导数/积分) 导数、积分、微分方程到底在说什么?为何是一切的地基? 本质:导数=瞬时变化率(斜率);积分=连续累加(面积);微分方程=&#x27;变化率要遵守的规则&#x27;。
+公式:dy/dx;∫f dx;基本定理:积分与微分互逆。
+直觉:导数问&#x27;此刻变多快&#x27;,积分问&#x27;累计了多少&#x27;。
+终身:整个理工科的语言,不懂它后面ode/傅里叶/优化全悬空。
+权威:https://www.youtube.com/c/3blue1brown (《微积分的本质》);mit 18.01。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">微积分直觉(导数/积分)</span></div><div class="q">导数、积分、微分方程到底在说什么?为何是一切的地基?</div><div class="a"><b>本质:</b>导数=瞬时变化率(斜率);积分=连续累加(面积);微分方程=&#x27;变化率要遵守的规则&#x27;。<br><b>公式:</b>dy/dx;∫f dx;基本定理:积分与微分互逆。<br><b>直觉:</b>导数问&#x27;此刻变多快&#x27;,积分问&#x27;累计了多少&#x27;。<br>终身:整个理工科的语言,不懂它后面ODE/傅里叶/优化全悬空。<br>权威:<a href="https://www.youtube.com/c/3blue1brown" target="_blank" style="color:#2563eb">https://www.youtube.com/c/3blue1brown</a> (《微积分的本质》);MIT 18.01。</div></div>
+<div class="card t-必学 d-数学" data-d="数学" data-t="必学" data-core="1" data-x="概率·统计·不确定度 实验数据怎么下结论、怎么报误差?为何一辈子都用得到? 本质:用分布描述随机,用统计从数据下结论并给出误差。
+公式:均值μ、方差σ²;最小二乘 min σ(误差)²;标准误/置信区间。
+直觉:任何实测都要带&#x27;误差棒&#x27;;相关≠因果。
+终身:读博做实验、审稿、写结论必备——一辈子都在和数据+不确定度打交道。
+权威:https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/ (mit 18.05)。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-必学">★必学</span><span class="topic">概率·统计·不确定度</span></div><div class="q">实验数据怎么下结论、怎么报误差?为何一辈子都用得到?</div><div class="a"><b>本质:</b>用分布描述随机,用统计从数据下结论并给出误差。<br><b>公式:</b>均值μ、方差σ²;最小二乘 min Σ(误差)²;标准误/置信区间。<br><b>直觉:</b>任何实测都要带&#x27;误差棒&#x27;;相关≠因果。<br>终身:读博做实验、审稿、写结论必备——一辈子都在和数据+不确定度打交道。<br>权威:<a href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/" target="_blank" style="color:#2563eb">https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/</a> (MIT 18.05)。</div></div>
+<div class="card t-建议 d-数学" data-d="数学" data-t="建议" data-core="0" data-x="频域响应·传递函数·rao 怎么看系统对不同频率输入的放大?波浪能里的rao是啥? 本质:看系统对&#x27;各频率输入&#x27;的放大与相位。
+公式:h(ω)=输出/输入(复数,幅值|h|+相位);rao=单位波高下浮体响应幅值。
+直觉:一条&#x27;放大曲线&#x27;,峰在共振处。
+场景:波浪能浮体随不同浪频起伏(rao)。
+怎么学:brunton me564/565(youtube)。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-建议">☆建议</span><span class="topic">频域响应·传递函数·RAO</span></div><div class="q">怎么看系统对不同频率输入的放大?波浪能里的RAO是啥?</div><div class="a"><b>本质:</b>看系统对&#x27;各频率输入&#x27;的放大与相位。<br><b>公式:</b>H(ω)=输出/输入(复数,幅值|H|+相位);RAO=单位波高下浮体响应幅值。<br><b>直觉:</b>一条&#x27;放大曲线&#x27;,峰在共振处。<br><b>场景:</b>波浪能浮体随不同浪频起伏(RAO)。<br><b>怎么学:</b>Brunton ME564/565(YouTube)。</div></div>
+<div class="card t-建议 d-数学" data-d="数学" data-t="建议" data-core="0" data-x="非线性动力学·双稳态·duffing·分岔 &#x27;双稳态取能器&#x27;背后的数学?为何能拓宽频带? 本质:振动方程加&#x27;非线性弹簧&#x27;,出现跳变/多稳态。
+公式:duffing ẍ+δẋ+αx+βx³=fcos(ωt);双井势能两个稳定点。
+直觉:在两个谷间snap-through,拓宽响应流速/频带。
+场景:双稳态取能器、刚性耦合圆柱。
+怎么学:strogatz《nonlinear dynamics and chaos》(经典直觉强);brunton动力系统。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-建议">☆建议</span><span class="topic">非线性动力学·双稳态·Duffing·分岔</span></div><div class="q">&#x27;双稳态取能器&#x27;背后的数学?为何能拓宽频带?</div><div class="a"><b>本质:</b>振动方程加&#x27;非线性弹簧&#x27;,出现跳变/多稳态。<br><b>公式:</b>Duffing ẍ+δẋ+αx+βx³=Fcos(ωt);双井势能两个稳定点。<br><b>直觉:</b>在两个谷间snap-through,拓宽响应流速/频带。<br><b>场景:</b>双稳态取能器、刚性耦合圆柱。<br><b>怎么学:</b>Strogatz《Nonlinear Dynamics and Chaos》(经典直觉强);Brunton动力系统。</div></div>
+<div class="card t-建议 d-数学" data-d="数学" data-t="建议" data-core="1" data-x="优化(目标/约束/响应面/遗传) 论文&#x27;优化结构参数&#x27;在做什么?要懂到什么程度? 本质:在约束范围内自动找最好的参数组合。
+公式:min f(x) s.t. g(x)≤0;响应面=拟合曲面找峰。
+直觉:懂&#x27;在搜什么(目标)+什么范围(约束)&#x27;即可。
+场景:结构参数/轨迹优化。
+怎么学:概念看 coursera《discrete optimization》或 andrew ng;算法交软件。
+权威:https://web.stanford.edu/~boyd/cvxbook/" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-建议">☆建议</span><span class="topic">优化(目标/约束/响应面/遗传)</span></div><div class="q">论文&#x27;优化结构参数&#x27;在做什么?要懂到什么程度?</div><div class="a"><b>本质:</b>在约束范围内自动找最好的参数组合。<br><b>公式:</b>min f(x) s.t. g(x)≤0;响应面=拟合曲面找峰。<br><b>直觉:</b>懂&#x27;在搜什么(目标)+什么范围(约束)&#x27;即可。<br><b>场景:</b>结构参数/轨迹优化。<br><b>怎么学:</b>概念看 Coursera《Discrete Optimization》或 Andrew Ng;算法交软件。<br>权威:<a href="https://web.stanford.edu/~boyd/cvxbook/" target="_blank" style="color:#2563eb">https://web.stanford.edu/~boyd/cvxbook/</a></div></div>
+<div class="card t-建议 d-数学" data-d="数学" data-t="建议" data-core="0" data-x="机电耦合本构(压电矩阵方程) 压电的&#x27;力电双向耦合&#x27;用方程怎么写? 本质:把&#x27;力↔电&#x27;绑进一组矩阵方程。
+公式:s=sᴱt+dᵀe;d=dt+εᵀe(s应变,t应力,e电场,d电位移,d压电系数)。
+直觉:挤它出电、给电变形,互相拖累→需阻抗匹配。
+场景:压电取能器建模(comsol压电模块)。
+怎么学:comsol压电文档;懂双向耦合概念即可。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-建议">☆建议</span><span class="topic">机电耦合本构(压电矩阵方程)</span></div><div class="q">压电的&#x27;力电双向耦合&#x27;用方程怎么写?</div><div class="a"><b>本质:</b>把&#x27;力↔电&#x27;绑进一组矩阵方程。<br><b>公式:</b>S=sᴱT+dᵀE;D=dT+εᵀE(S应变,T应力,E电场,D电位移,d压电系数)。<br><b>直觉:</b>挤它出电、给电变形,互相拖累→需阻抗匹配。<br><b>场景:</b>压电取能器建模(COMSOL压电模块)。<br><b>怎么学:</b>COMSOL压电文档;懂双向耦合概念即可。</div></div>
+<div class="card t-建议 d-数学" data-d="数学" data-t="建议" data-core="0" data-x="概率统计·随机过程·波谱(jonswap) 现实海浪是随机的,数学上怎么处理? 本质:用分布/能量谱描述不规则浪,而非单一规则波。
+公式:波能谱s(ω)(jonswap);期望/方差;蒙特卡洛=大量随机抽样求平均。
+直觉:算长期平均出力要靠统计。
+场景:不规则波下取能评估、可靠性。
+怎么学:mit ocw概率;brunton(随机/数据)。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-建议">☆建议</span><span class="topic">概率统计·随机过程·波谱(JONSWAP)</span></div><div class="q">现实海浪是随机的,数学上怎么处理?</div><div class="a"><b>本质:</b>用分布/能量谱描述不规则浪,而非单一规则波。<br><b>公式:</b>波能谱S(ω)(JONSWAP);期望/方差;蒙特卡洛=大量随机抽样求平均。<br><b>直觉:</b>算长期平均出力要靠统计。<br><b>场景:</b>不规则波下取能评估、可靠性。<br><b>怎么学:</b>MIT OCW概率;Brunton(随机/数据)。</div></div>
+<div class="card t-建议 d-数学" data-d="数学" data-t="建议" data-core="0" data-x="控制理论·状态空间·反馈·pid 让机器人/取能器&#x27;稳定按指令动&#x27;的数学? 本质:测偏差→反馈纠正,使系统稳定。
+公式:状态空间 ẋ=ax+bu, y=cx;pid u=kₚe+kᵢ∫e+k_d ė。
+直觉:比例-积分-微分三项合力纠错。
+场景:海洋机器人姿态/航向、主动取能控制。
+怎么学:brunton《control bootcamp》(免费强推);egerstedt《control of mobile robots》(coursera)。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-建议">☆建议</span><span class="topic">控制理论·状态空间·反馈·PID</span></div><div class="q">让机器人/取能器&#x27;稳定按指令动&#x27;的数学?</div><div class="a"><b>本质:</b>测偏差→反馈纠正,使系统稳定。<br><b>公式:</b>状态空间 ẋ=Ax+Bu, y=Cx;PID u=Kₚe+Kᵢ∫e+K_d ė。<br><b>直觉:</b>比例-积分-微分三项合力纠错。<br><b>场景:</b>海洋机器人姿态/航向、主动取能控制。<br><b>怎么学:</b>Brunton《Control Bootcamp》(免费强推);Egerstedt《Control of Mobile Robots》(Coursera)。</div></div>
+<div class="card t-建议 d-数学" data-d="数学" data-t="建议" data-core="0" data-x="梁理论·euler-bernoulli·galerkin 压电悬臂的固有频率/振型怎么算? 本质:算梁怎么弯、各阶固有频率。
+公式:ei·∂⁴w/∂x⁴ + ρa·∂²w/∂t² = 0;f₁∝√(ei/(ρa·l⁴));galerkin把连续梁离散成几阶模态。
+直觉:越硬越短→频率越高。
+场景:压电悬臂取能器调谐到甩涡频率。
+怎么学:ocw结构动力学;chasnov de(本征模/分离变量)。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-建议">☆建议</span><span class="topic">梁理论·Euler-Bernoulli·Galerkin</span></div><div class="q">压电悬臂的固有频率/振型怎么算?</div><div class="a"><b>本质:</b>算梁怎么弯、各阶固有频率。<br><b>公式:</b>EI·∂⁴w/∂x⁴ + ρA·∂²w/∂t² = 0;f₁∝√(EI/(ρA·L⁴));Galerkin把连续梁离散成几阶模态。<br><b>直觉:</b>越硬越短→频率越高。<br><b>场景:</b>压电悬臂取能器调谐到甩涡频率。<br><b>怎么学:</b>OCW结构动力学;Chasnov DE(本征模/分离变量)。</div></div>
+<div class="card t-建议 d-数学" data-d="数学" data-t="建议" data-core="0" data-x="热力学·卡诺/朗肯/塞贝克 &#x27;热能最多变多少电&#x27;怎么算?为何效率天生低? 本质:热机/热电的能量上限与转换。
+公式:η_carnot=1−t_c/t_h;塞贝克 v=s·δt;克劳修斯-克拉佩龙(相变)。
+直觉:温差小(~20°c)→上限仅~7%,实际更低。
+场景:海洋温差/pcm/teg取能(综述第3章)。
+怎么学:mit ocw热力学;懂卡诺极限直觉即可。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-建议">☆建议</span><span class="topic">热力学·卡诺/朗肯/塞贝克</span></div><div class="q">&#x27;热能最多变多少电&#x27;怎么算?为何效率天生低?</div><div class="a"><b>本质:</b>热机/热电的能量上限与转换。<br><b>公式:</b>η_Carnot=1−T_c/T_h;塞贝克 V=S·ΔT;克劳修斯-克拉佩龙(相变)。<br><b>直觉:</b>温差小(~20°C)→上限仅~7%,实际更低。<br><b>场景:</b>海洋温差/PCM/TEG取能(综述第3章)。<br><b>怎么学:</b>MIT OCW热力学;懂卡诺极限直觉即可。</div></div>
+<div class="card t-建议 d-数学" data-d="数学" data-t="建议" data-core="0" data-x="几何/运动学·连杆机构·自由度 折叠翼/推进机构&#x27;能动几种动作&#x27;怎么数? 本质:用几何关系算机构运动与自由度。
+公式:grübler自由度 f=3(n−1)−2j(平面);角度/连杆几何关系。
+直觉:自由度=机构有几个独立可动方向。
+场景:可折叠翼(共享1-dof)、机器鱼连杆、推进机构。
+怎么学:机构学教材;mit ocw机械设计。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-建议">☆建议</span><span class="topic">几何/运动学·连杆机构·自由度</span></div><div class="q">折叠翼/推进机构&#x27;能动几种动作&#x27;怎么数?</div><div class="a"><b>本质:</b>用几何关系算机构运动与自由度。<br><b>公式:</b>Grübler自由度 F=3(n−1)−2j(平面);角度/连杆几何关系。<br><b>直觉:</b>自由度=机构有几个独立可动方向。<br><b>场景:</b>可折叠翼(共享1-DOF)、机器鱼连杆、推进机构。<br><b>怎么学:</b>机构学教材;MIT OCW机械设计。</div></div>
+<div class="card t-了解 d-数学" data-d="数学" data-t="了解" data-core="0" data-x="时域↔频域·cummins·卷积·状态空间化 波浪能论文里的cummins方程/卷积/状态空间是啥?要深学吗? 本质:把频域水动力转成可时域仿真的运动方程,辐射&#x27;记忆&#x27;用卷积,再化成状态空间ode。
+公式:[m+a(∞)]ẍ+∫₀ᵗh(t−τ)ẋdτ+kx=f;卷积⇔{μ̇=aμ+bẋ,∫=cμ}。
+场景:多浮体波浪能时域仿真(你那篇可折叠翼)。
+怎么学:⏭️交给aqwa/matlab;懂&#x27;在把频域水动力变成时域&#x27;即可。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-了解">·了解</span><span class="topic">时域↔频域·Cummins·卷积·状态空间化</span></div><div class="q">波浪能论文里的Cummins方程/卷积/状态空间是啥?要深学吗?</div><div class="a"><b>本质:</b>把频域水动力转成可时域仿真的运动方程,辐射&#x27;记忆&#x27;用卷积,再化成状态空间ODE。<br><b>公式:</b>[M+A(∞)]ẍ+∫₀ᵗh(t−τ)ẋdτ+Kx=F;卷积⇔{μ̇=Aμ+Bẋ,∫=Cμ}。<br><b>场景:</b>多浮体波浪能时域仿真(你那篇可折叠翼)。<br><b>怎么学:</b>⏭️交给AQWA/MATLAB;懂&#x27;在把频域水动力变成时域&#x27;即可。</div></div>
+<div class="card t-了解 d-数学" data-d="数学" data-t="了解" data-core="0" data-x="有限元fem / 边界元bem comsol/aqwa背后的fem/bem在干嘛? 本质:把结构/流场切成小单元,逐个解再拼起来。
+公式:离散成大型线性方程组 kx=f。
+直觉:网格越细越准但越慢。
+场景:comsol(结构/压电/电磁场)、aqwa(水动力bem)。
+怎么学:⏭️软件文档;懂概念+网格/收敛局限即可。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-了解">·了解</span><span class="topic">有限元FEM / 边界元BEM</span></div><div class="q">COMSOL/AQWA背后的FEM/BEM在干嘛?</div><div class="a"><b>本质:</b>把结构/流场切成小单元,逐个解再拼起来。<br><b>公式:</b>离散成大型线性方程组 Kx=F。<br><b>直觉:</b>网格越细越准但越慢。<br><b>场景:</b>COMSOL(结构/压电/电磁场)、AQWA(水动力BEM)。<br><b>怎么学:</b>⏭️软件文档;懂概念+网格/收敛局限即可。</div></div>
+<div class="card t-了解 d-数学" data-d="数学" data-t="了解" data-core="0" data-x="cfd·纳维-斯托克斯·湍流模型 cfd解的方程是什么?湍流模型为何是&#x27;补丁&#x27;? 本质:n-s=牛顿f=ma写给每一小团流体;湍流太碎→用统计模型近似。
+公式:ρ(∂u/∂t+u·∇u)=−∇p+μ∇²u+f;k-ω/k-ε/sst。
+场景:钝体/水翼绕流、viv(你库里59篇)。
+怎么学:⏭️comsol/fluent;chasnov capstone(绕圆柱)入门;brunton。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-了解">·了解</span><span class="topic">CFD·纳维-斯托克斯·湍流模型</span></div><div class="q">CFD解的方程是什么?湍流模型为何是&#x27;补丁&#x27;?</div><div class="a"><b>本质:</b>N-S=牛顿F=ma写给每一小团流体;湍流太碎→用统计模型近似。<br><b>公式:</b>ρ(∂u/∂t+u·∇u)=−∇p+μ∇²u+f;k-ω/k-ε/SST。<br><b>场景:</b>钝体/水翼绕流、VIV(你库里59篇)。<br><b>怎么学:</b>⏭️COMSOL/Fluent;Chasnov Capstone(绕圆柱)入门;Brunton。</div></div>
+<div class="card t-了解 d-数学" data-d="数学" data-t="了解" data-core="0" data-x="多体动力学·拉格朗日方程·雅可比约束 多浮体/多连杆系统怎么列方程?约束怎么处理? 本质:用能量(动能−势能)列方程;关节约束用雅可比降维。
+公式:d/dt(∂l/∂q̇)−∂l/∂q=q;广义坐标 δx=j·δxq。
+场景:多浮体波浪能、机器鱼多连杆。
+怎么学:⏭️多体软件;懂&#x27;用关节关系把自由度降维&#x27;即可。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-了解">·了解</span><span class="topic">多体动力学·拉格朗日方程·雅可比约束</span></div><div class="q">多浮体/多连杆系统怎么列方程?约束怎么处理?</div><div class="a"><b>本质:</b>用能量(动能−势能)列方程;关节约束用雅可比降维。<br><b>公式:</b>d/dt(∂L/∂q̇)−∂L/∂q=Q;广义坐标 δX=J·δXq。<br><b>场景:</b>多浮体波浪能、机器鱼多连杆。<br><b>怎么学:</b>⏭️多体软件;懂&#x27;用关节关系把自由度降维&#x27;即可。</div></div>
+<div class="card t-了解 d-数学" data-d="数学" data-t="了解" data-core="0" data-x="摄动/谐波平衡/多尺度 非线性振动求近似解析解的技巧,要学吗? 本质:给非线性振动求&#x27;近似解析解&#x27;的手算技巧。
+公式:谐波平衡=设 x≈acos(ωt) 代入,平衡各次谐波系数。
+场景:viv/驰振振幅包络的解析近似。
+怎么学:⏭️strogatz/nayfeh;一般交数值即可。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-了解">·了解</span><span class="topic">摄动/谐波平衡/多尺度</span></div><div class="q">非线性振动求近似解析解的技巧,要学吗?</div><div class="a"><b>本质:</b>给非线性振动求&#x27;近似解析解&#x27;的手算技巧。<br><b>公式:</b>谐波平衡=设 x≈Acos(ωt) 代入,平衡各次谐波系数。<br><b>场景:</b>VIV/驰振振幅包络的解析近似。<br><b>怎么学:</b>⏭️Strogatz/Nayfeh;一般交数值即可。</div></div>
+<div class="card t-了解 d-数学" data-d="数学" data-t="了解" data-core="0" data-x="机器学习·神经网络·回归 论文用神经网络(如ann预测效率)时要懂什么? 本质:用数据喂出预测黑箱,不讲机理。
+公式:y=f(wx+b);训练=最小化损失函数。
+直觉:外推(超训练范围)不可信。
+场景:ann预测取能效率(综述[89])。
+怎么学:andrew ng《machine learning specialization》(coursera)。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-数学">数学</span><span class="pill t-了解">·了解</span><span class="topic">机器学习·神经网络·回归</span></div><div class="q">论文用神经网络(如ANN预测效率)时要懂什么?</div><div class="a"><b>本质:</b>用数据喂出预测黑箱,不讲机理。<br><b>公式:</b>y=f(Wx+b);训练=最小化损失函数。<br><b>直觉:</b>外推(超训练范围)不可信。<br><b>场景:</b>ANN预测取能效率(综述[89])。<br><b>怎么学:</b>Andrew Ng《Machine Learning Specialization》(Coursera)。</div></div>
+<div class="card t-必学 d-方法论" data-d="方法论" data-t="必学" data-core="1" data-x="第一性原理 &#x27;第一性原理&#x27;在科研里具体怎么用? 本质:把问题拆到不可再拆的基本物理/公理,从根上重推,而非类比别人。
+用法:遇到新器件先问&#x27;能量从哪来、受什么基本定律限制(卡诺/贝兹/带隙)&#x27;,先估上限再谈优化。
+★你的学习链起点。
+权威:https://ocw.mit.edu/courses/res-6-011-the-art-of-insight-in-science-and-engineering-mastering-complexity-fall-2014/pages/online-textbook/" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-必学">★必学</span><span class="topic">第一性原理</span></div><div class="q">&#x27;第一性原理&#x27;在科研里具体怎么用?</div><div class="a"><b>本质:</b>把问题拆到不可再拆的基本物理/公理,从根上重推,而非类比别人。<br><b>用法:</b>遇到新器件先问&#x27;能量从哪来、受什么基本定律限制(卡诺/贝兹/带隙)&#x27;,先估上限再谈优化。<br>★你的学习链起点。<br>权威:<a href="https://ocw.mit.edu/courses/res-6-011-the-art-of-insight-in-science-and-engineering-mastering-complexity-fall-2014/pages/online-textbook/" target="_blank" style="color:#2563eb">https://ocw.mit.edu/courses/res-6-011-the-art-of-insight-in-science-and-engineering-mastering-complexity-fall-2014/pages/online-textbook/</a></div></div>
+<div class="card t-必学 d-方法论" data-d="方法论" data-t="必学" data-core="1" data-x="极端情形检验 怎么用&#x27;极端情形&#x27;快速验证一个结论或公式? 本质:令某参数→0或→∞,看结果是否退化成已知简单情况。
+例:流速→0,取能功率必须→0;面积→0,功率→0。
+不满足=公式或结论有问题。
+★最省力的自查法。
+权威:https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-必学">★必学</span><span class="topic">极端情形检验</span></div><div class="q">怎么用&#x27;极端情形&#x27;快速验证一个结论或公式?</div><div class="a"><b>本质:</b>令某参数→0或→∞,看结果是否退化成已知简单情况。<br>例:流速→0,取能功率必须→0;面积→0,功率→0。<br>不满足=公式或结论有问题。<br>★最省力的自查法。<br>权威:<a href="https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/" target="_blank" style="color:#2563eb">https://ocw.mit.edu/courses/18-098-street-fighting-mathematics-january-iap-2008/</a></div></div>
+<div class="card t-必学 d-方法论" data-d="方法论" data-t="必学" data-core="0" data-x="标度律推理 &#x27;标度律(scaling)&#x27;思维为何对数学弱的人特别值钱? 本质:不求精确解,只问&#x27;谁正比于谁、几次方&#x27;。
+例:取能功率∝u³;频率∝√(k/m)。
+价值:不解方程也能预测趋势、估量级、查论文数据。
+★mahajan工具箱核心。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-必学">★必学</span><span class="topic">标度律推理</span></div><div class="q">&#x27;标度律(scaling)&#x27;思维为何对数学弱的人特别值钱?</div><div class="a"><b>本质:</b>不求精确解,只问&#x27;谁正比于谁、几次方&#x27;。<br>例:取能功率∝U³;频率∝√(k/m)。<br>价值:不解方程也能预测趋势、估量级、查论文数据。<br>★Mahajan工具箱核心。</div></div>
+<div class="card t-必学 d-方法论" data-d="方法论" data-t="必学" data-core="1" data-x="价值判据 读/写论文时,怎么用&#x27;价值判据&#x27;判断一个工作值不值? 本质:先立清晰的&#x27;价值标尺&#x27;(解决了什么真痛点、相对已有提升多少、护城河在哪),再拿它铆每个贡献。
+用法:读文献逼问&#x27;它到底比上一篇强在哪、是不是真需求&#x27;;写作时每个卖点都钉在判据上。
+★继承自导师。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-必学">★必学</span><span class="topic">价值判据</span></div><div class="q">读/写论文时,怎么用&#x27;价值判据&#x27;判断一个工作值不值?</div><div class="a"><b>本质:</b>先立清晰的&#x27;价值标尺&#x27;(解决了什么真痛点、相对已有提升多少、护城河在哪),再拿它铆每个贡献。<br><b>用法:</b>读文献逼问&#x27;它到底比上一篇强在哪、是不是真需求&#x27;;写作时每个卖点都钉在判据上。<br>★继承自导师。</div></div>
+<div class="card t-必学 d-方法论" data-d="方法论" data-t="必学" data-core="1" data-x="是否有必要学 怎么判断论文里某个数学方法你到底要不要深学? 三问:①它是不是你方向的物理根(如涡街锁频)→必学;②你能不能拿它当校核工具(标度律/量纲/re)→必学;③是不是纯求解技巧、可交软件(cfd数值、神经网络内部、摄动)→了解即可。
+★用这把尺子分级,别把精力浪费在能外包的数学上。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-必学">★必学</span><span class="topic">是否有必要学</span></div><div class="q">怎么判断论文里某个数学方法你到底要不要深学?</div><div class="a">三问:①它是不是你方向的物理根(如涡街锁频)→必学;②你能不能拿它当校核工具(标度律/量纲/Re)→必学;③是不是纯求解技巧、可交软件(CFD数值、神经网络内部、摄动)→了解即可。<br>★用这把尺子分级,别把精力浪费在能外包的数学上。</div></div>
+<div class="card t-必学 d-方法论" data-d="方法论" data-t="必学" data-core="0" data-x="归一化公平比较(cwr/功率密度) 不同取能器大小材质各异,怎么公平比谁更强? 本质:用归一化指标——捕获宽度比cwr(波浪)、功率密度(w/m³或w/m²或w/kg)、效率,把&#x27;体量&#x27;除掉再比。
+用法:看论文先找有没有归一化;只报峰值绝对功率的要警惕。
+★读/写论文做横比的关键。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-必学">★必学</span><span class="topic">归一化公平比较(CWR/功率密度)</span></div><div class="q">不同取能器大小材质各异,怎么公平比谁更强?</div><div class="a"><b>本质:</b>用归一化指标——捕获宽度比CWR(波浪)、功率密度(W/m³或W/m²或W/kg)、效率,把&#x27;体量&#x27;除掉再比。<br><b>用法:</b>看论文先找有没有归一化;只报峰值绝对功率的要警惕。<br>★读/写论文做横比的关键。</div></div>
+<div class="card t-建议 d-方法论" data-d="方法论" data-t="建议" data-core="0" data-x="分而治之+抽象 面对复杂系统,mahajan的&#x27;分而治之&#x27;和&#x27;抽象&#x27;怎么用? 分而治之:把大问题拆成能各自估算的小块,再合。
+抽象:抓可复用共性(如把各种取能器都看成&#x27;流→机械→电&#x27;三级)。
+☆组织复杂度的两把基本工具。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-建议">☆建议</span><span class="topic">分而治之+抽象</span></div><div class="q">面对复杂系统,Mahajan的&#x27;分而治之&#x27;和&#x27;抽象&#x27;怎么用?</div><div class="a">分而治之:把大问题拆成能各自估算的小块,再合。<br>抽象:抓可复用共性(如把各种取能器都看成&#x27;流→机械→电&#x27;三级)。<br>☆组织复杂度的两把基本工具。</div></div>
+<div class="card t-建议 d-方法论" data-d="方法论" data-t="建议" data-core="0" data-x="团块化+弹簧模型 什么是&#x27;团块化(lumping)&#x27;和&#x27;弹簧模型&#x27;? 团块化:把分布参数当几个集总块(如把柔性梁当一个质量+弹簧)估个数。
+弹簧模型:任何回复力先用线性弹簧 f=−kx 近似,算量级。
+☆快速估算的有损但好用的招。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-建议">☆建议</span><span class="topic">团块化+弹簧模型</span></div><div class="q">什么是&#x27;团块化(lumping)&#x27;和&#x27;弹簧模型&#x27;?</div><div class="a">团块化:把分布参数当几个集总块(如把柔性梁当一个质量+弹簧)估个数。<br>弹簧模型:任何回复力先用线性弹簧 F=−kx 近似,算量级。<br>☆快速估算的有损但好用的招。</div></div>
+<div class="card t-建议 d-方法论" data-d="方法论" data-t="建议" data-core="0" data-x="对称守恒量纲 &#x27;对称、守恒、量纲&#x27;为何算&#x27;无损简化&#x27;? 本质:它们不丢信息却能砍变量——对称减自由度、守恒(能量/质量/动量)给约束、量纲定形状。
+用法:列方程前先用守恒+量纲框死答案范围。
+☆mahajan&#x27;无损&#x27;策略。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-建议">☆建议</span><span class="topic">对称守恒量纲</span></div><div class="q">&#x27;对称、守恒、量纲&#x27;为何算&#x27;无损简化&#x27;?</div><div class="a"><b>本质:</b>它们不丢信息却能砍变量——对称减自由度、守恒(能量/质量/动量)给约束、量纲定形状。<br><b>用法:</b>列方程前先用守恒+量纲框死答案范围。<br>☆Mahajan&#x27;无损&#x27;策略。</div></div>
+<div class="card t-建议 d-方法论" data-d="方法论" data-t="建议" data-core="0" data-x="概率+简单案例 不确定时,怎么用&#x27;概率&#x27;和&#x27;简单案例&#x27;推理? 概率推理:对不确定量给分布/期望而非死等精确值(如随机波高)。
+简单案例:先解最简版本(单缸、规则波)建立直觉,再加复杂度。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-建议">☆建议</span><span class="topic">概率+简单案例</span></div><div class="q">不确定时,怎么用&#x27;概率&#x27;和&#x27;简单案例&#x27;推理?</div><div class="a">概率推理:对不确定量给分布/期望而非死等精确值(如随机波高)。<br>简单案例:先解最简版本(单缸、规则波)建立直觉,再加复杂度。</div></div>
+<div class="card t-建议 d-方法论" data-d="方法论" data-t="建议" data-core="0" data-x="可靠性优先(绕开动密封/旋转件) 海洋器件设计为何常&#x27;绕开旋转件/动密封&#x27;? 本质:水下最大杀手是进水、腐蚀、生物污损、疲劳;故优先无旋转件、无动密封、固态/柔性方案,哪怕效率低些。
+☆&#x27;可靠性&gt;峰值性能&#x27;是海洋取能的隐性判据。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-方法论">方法论</span><span class="pill t-建议">☆建议</span><span class="topic">可靠性优先(绕开动密封/旋转件)</span></div><div class="q">海洋器件设计为何常&#x27;绕开旋转件/动密封&#x27;?</div><div class="a"><b>本质:</b>水下最大杀手是进水、腐蚀、生物污损、疲劳;故优先无旋转件、无动密封、固态/柔性方案,哪怕效率低些。<br>☆&#x27;可靠性&gt;峰值性能&#x27;是海洋取能的隐性判据。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="卡门涡街与涡脱落 水流过钝体后方为何会周期性甩涡?和取能啥关系? 本质:流过钝体,后方左右交替脱落旋涡,排成两列错开。
+公式:脱涡频率 f=st·u/d(st≈0.2,d特征尺寸)。
+直觉:每脱一个涡就给钝体一次侧向力,一推一拉让它振。
+场景:viv取能的&#x27;力&#x27;就来自这。
+怎么学:chasnov capstone(绕圆柱流动);brunton/mit ocw流体。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">卡门涡街与涡脱落</span></div><div class="q">水流过钝体后方为何会周期性甩涡?和取能啥关系?</div><div class="a"><b>本质:</b>流过钝体,后方左右交替脱落旋涡,排成两列错开。<br><b>公式:</b>脱涡频率 f=St·U/D(St≈0.2,D特征尺寸)。<br><b>直觉:</b>每脱一个涡就给钝体一次侧向力,一推一拉让它振。<br><b>场景:</b>VIV取能的&#x27;力&#x27;就来自这。<br><b>怎么学:</b>Chasnov Capstone(绕圆柱流动);Brunton/MIT OCW流体。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="锁频共振(lock-in) viv为何会在某段流速突然振得很大? 本质:脱涡频率被结构&#x27;拽住&#x27;锁定在固有频率附近,持续共振。
+公式:约化速度 ur=u/(f_n·d)≈5–8 时最猛。
+直觉:像在对的节奏推秋千,越推越高。
+场景:viv发电的&#x27;发电窗口&#x27;;区间窄→论文都在拓宽它。
+怎么学:ocw流致振动;brunton动力系统。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">锁频共振(lock-in)</span></div><div class="q">VIV为何会在某段流速突然振得很大?</div><div class="a"><b>本质:</b>脱涡频率被结构&#x27;拽住&#x27;锁定在固有频率附近,持续共振。<br><b>公式:</b>约化速度 Ur=U/(f_n·D)≈5–8 时最猛。<br><b>直觉:</b>像在对的节奏推秋千,越推越高。<br><b>场景:</b>VIV发电的&#x27;发电窗口&#x27;;区间窄→论文都在拓宽它。<br><b>怎么学:</b>OCW流致振动;Brunton动力系统。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="流致振动三类(viv/驰振/颤振) 三种流致振动取能机制怎么区分? 本质:viv靠周期脱涡力(有锁频窗、窄);驰振靠非圆截面流动失稳(振幅随流速单调增、无锁频限);颤振靠柔性膜流固耦合(几厘米/秒就能起振)。
+公式:驰振起振判据(den hartog):dc_l/dα + c_d &lt; 0。
+场景:选钝体/膜的类型。
+怎么学:fiv综述;ocw气动弹性。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">流致振动三类(VIV/驰振/颤振)</span></div><div class="q">三种流致振动取能机制怎么区分?</div><div class="a"><b>本质:</b>VIV靠周期脱涡力(有锁频窗、窄);驰振靠非圆截面流动失稳(振幅随流速单调增、无锁频限);颤振靠柔性膜流固耦合(几厘米/秒就能起振)。<br><b>公式:</b>驰振起振判据(Den Hartog):dC_L/dα + C_D &lt; 0。<br><b>场景:</b>选钝体/膜的类型。<br><b>怎么学:</b>FIV综述;OCW气动弹性。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="可提取功率 p=½ρu³a·cp 流体取能功率的上限由什么定? 本质:把流体动能转电,有理论上限。
+公式:p=½ρu³a·cp;贝兹极限 cp&lt;0.593。
+直觉:u三次方——流速翻倍功率约×8;低流速极难。
+场景:水轮机/水翼/fiv功率上限与校核。
+怎么学:mahajan标度;chasnov capstone。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">可提取功率 P=½ρU³A·Cp</span></div><div class="q">流体取能功率的上限由什么定?</div><div class="a"><b>本质:</b>把流体动能转电,有理论上限。<br><b>公式:</b>P=½ρU³A·Cp;贝兹极限 Cp&lt;0.593。<br><b>直觉:</b>U三次方——流速翻倍功率约×8;低流速极难。<br><b>场景:</b>水轮机/水翼/FIV功率上限与校核。<br><b>怎么学:</b>Mahajan标度;Chasnov Capstone。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="谐振·品质因数q·带宽 为何振动取能要&#x27;调谐&#x27;?为何低频宽带这么难? 本质:激励频率≈固有频率时振幅最大。
+公式:ω_n=√(k/m);品质因数 q=√(mk)/c;峰高∝q,带宽 δω≈ω_n/q。
+直觉:q越高峰越尖但越窄——又高又宽不可兼得。
+场景:压电/浮体取能器调谐与拓频(双稳态/阵列)。
+怎么学:3b1b/chasnov微分方程;brunton。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">谐振·品质因数Q·带宽</span></div><div class="q">为何振动取能要&#x27;调谐&#x27;?为何低频宽带这么难?</div><div class="a"><b>本质:</b>激励频率≈固有频率时振幅最大。<br><b>公式:</b>ω_n=√(k/m);品质因数 Q=√(mk)/c;峰高∝Q,带宽 Δω≈ω_n/Q。<br><b>直觉:</b>Q越高峰越尖但越窄——又高又宽不可兼得。<br><b>场景:</b>压电/浮体取能器调谐与拓频(双稳态/阵列)。<br><b>怎么学:</b>3B1B/Chasnov微分方程;Brunton。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="接触起电+静电感应(teng) teng到底怎么把机械能变电? 本质:两材料接触起电(一正一负),分离时静电感应在电极上感生电流。
+公式:v=q/c(t),间距变→电容c变→电压/电流变(q近似不变)。
+直觉:电荷不动、电容在变,逼着电极上的电荷重新分布→电流。
+场景:所有teng。
+怎么学:王中林teng综述;3b1b静电直觉。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">接触起电+静电感应(TENG)</span></div><div class="q">TENG到底怎么把机械能变电?</div><div class="a"><b>本质:</b>两材料接触起电(一正一负),分离时静电感应在电极上感生电流。<br><b>公式:</b>V=Q/C(t),间距变→电容C变→电压/电流变(Q近似不变)。<br><b>直觉:</b>电荷不动、电容在变,逼着电极上的电荷重新分布→电流。<br><b>场景:</b>所有TENG。<br><b>怎么学:</b>王中林TENG综述;3B1B静电直觉。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="压电效应(正/逆) 压电材料为何&#x27;压它出电、给电变形&#x27;? 本质:晶格不对称,机械与电耦合。
+公式:正压电 d=d·t(应力t→电位移d);逆压电 s=d·e(电场e→应变s)。
+直觉:挤压把电荷&#x27;挤&#x27;出来;反过来电场让它伸缩。
+场景:压电取能器、水听器。
+怎么学:ocw功能材料;comsol压电模块。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">压电效应(正/逆)</span></div><div class="q">压电材料为何&#x27;压它出电、给电变形&#x27;?</div><div class="a"><b>本质:</b>晶格不对称,机械与电耦合。<br><b>公式:</b>正压电 D=d·T(应力T→电位移D);逆压电 S=d·E(电场E→应变S)。<br><b>直觉:</b>挤压把电荷&#x27;挤&#x27;出来;反过来电场让它伸缩。<br><b>场景:</b>压电取能器、水听器。<br><b>怎么学:</b>OCW功能材料;COMSOL压电模块。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="电磁感应发电(法拉第,emg) 电磁发电机为何&#x27;动得越快电越多&#x27;? 本质:磁通变化产生电动势。
+公式:ε=−dφ/dt=−n·a·db/dt(n匝数,a面积)。
+直觉:磁铁动得快、线圈多→电压高→emg偏爱高频。
+场景:emg、teng-em混合机(高频段靠它)。
+怎么学:mit 8.02电磁;3b1b。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">电磁感应发电(法拉第,EMG)</span></div><div class="q">电磁发电机为何&#x27;动得越快电越多&#x27;?</div><div class="a"><b>本质:</b>磁通变化产生电动势。<br><b>公式:</b>ε=−dΦ/dt=−N·A·dB/dt(N匝数,A面积)。<br><b>直觉:</b>磁铁动得快、线圈多→电压高→EMG偏爱高频。<br><b>场景:</b>EMG、TENG-EM混合机(高频段靠它)。<br><b>怎么学:</b>MIT 8.02电磁;3B1B。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="卡诺极限(热机为何效率低) 温差只有20°c,为何热能取能效率天生很低? 本质:温差决定热→功的上限。
+公式:η_carnot=1−t_c/t_h(20°c温差→约7%上限)。
+直觉:温差=势能落差,太小就榨不出功;实际pcm&lt;1%、teg~0.1%。
+场景:海洋温差/pcm/teg(综述第3章)。
+怎么学:mit ocw热力学。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">卡诺极限(热机为何效率低)</span></div><div class="q">温差只有20°C,为何热能取能效率天生很低?</div><div class="a"><b>本质:</b>温差决定热→功的上限。<br><b>公式:</b>η_Carnot=1−T_c/T_h(20°C温差→约7%上限)。<br><b>直觉:</b>温差=势能落差,太小就榨不出功;实际PCM&lt;1%、TEG~0.1%。<br><b>场景:</b>海洋温差/PCM/TEG(综述第3章)。<br><b>怎么学:</b>MIT OCW热力学。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="波浪运动学与波浪能∝h²t 怎么一眼估某海况波浪能? 本质:线性(airy)波下水质点做圆周运动,能量随波高/周期。
+公式:波功率 p≈(ρg²/64π)·h²·t·宽度。
+直觉:波高平方——翻倍能量约×4;波浪能可达~2 kw/米波前。
+场景:波浪能量级估算/wec选型。
+怎么学:ocw海洋波动力学;brunton波。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">波浪运动学与波浪能∝H²T</span></div><div class="q">怎么一眼估某海况波浪能?</div><div class="a"><b>本质:</b>线性(Airy)波下水质点做圆周运动,能量随波高/周期。<br><b>公式:</b>波功率 P≈(ρg²/64π)·H²·T·宽度。<br><b>直觉:</b>波高平方——翻倍能量约×4;波浪能可达~2 kW/米波前。<br><b>场景:</b>波浪能量级估算/WEC选型。<br><b>怎么学:</b>OCW海洋波动力学;Brunton波。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="0" data-x="升频/整流机构 海浪/洋流又慢又不规则,取能器怎么应对? 本质:把低频不规则运动&#x27;升频/整流&#x27;成高频或单向旋转去匹配发电机。
+公式:—(齿轮比、单向离合、卷簧-飞轮-擒纵)。
+直觉:像自动机械表把乱晃整流成单向上链。
+场景:dm-tehg、波浪能pto(反复出现的工程母题)。
+怎么学:机构学;论文案例。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">升频/整流机构</span></div><div class="q">海浪/洋流又慢又不规则,取能器怎么应对?</div><div class="a"><b>本质:</b>把低频不规则运动&#x27;升频/整流&#x27;成高频或单向旋转去匹配发电机。<br><b>公式:</b>—(齿轮比、单向离合、卷簧-飞轮-擒纵)。<br><b>直觉:</b>像自动机械表把乱晃整流成单向上链。<br><b>场景:</b>DM-TEHG、波浪能PTO(反复出现的工程母题)。<br><b>怎么学:</b>机构学;论文案例。</div></div>
+<div class="card t-必学 d-物理" data-d="物理" data-t="必学" data-core="1" data-x="能量守恒与能量观 遇到任何系统,最该先建立的&#x27;第一思维&#x27;是什么? 本质:能量不灭、只转换;热力学第二定律限定&#x27;最多能转多少&#x27;。
+公式:能量平衡 σe_in=σe_out+δe_储;上限 η_carnot=1−t_c/t_h。
+直觉:先记&#x27;能量账&#x27;(从哪来、到哪去、损在哪)→ 立刻看清上限与瓶颈。
+终身:工程/物理最强的先验思维,选题、估上限、查错都靠它。
+权威:https://www.feynmanlectures.caltech.edu/ (费曼物理学讲义);mit 8.01。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-必学">★必学</span><span class="topic">能量守恒与能量观</span></div><div class="q">遇到任何系统,最该先建立的&#x27;第一思维&#x27;是什么?</div><div class="a"><b>本质:</b>能量不灭、只转换;热力学第二定律限定&#x27;最多能转多少&#x27;。<br><b>公式:</b>能量平衡 ΣE_in=ΣE_out+ΔE_储;上限 η_Carnot=1−T_c/T_h。<br><b>直觉:</b>先记&#x27;能量账&#x27;(从哪来、到哪去、损在哪)→ 立刻看清上限与瓶颈。<br>终身:工程/物理最强的先验思维,选题、估上限、查错都靠它。<br>权威:<a href="https://www.feynmanlectures.caltech.edu/" target="_blank" style="color:#2563eb">https://www.feynmanlectures.caltech.edu/</a> (费曼物理学讲义);MIT 8.01。</div></div>
+<div class="card t-建议 d-物理" data-d="物理" data-t="建议" data-core="0" data-x="摩擦伏特效应/dc-teng 普通teng是交流要整流,dc-teng怎么直接出直流? 本质:半导体滑动接触界面靠内建电场,直接产生持续直流。
+公式:—(肖特基势垒分离载流子)。
+直觉:不靠&#x27;接触-分离&#x27;脉冲,而是界面持续整流。
+场景:免整流桥的直流teng。
+怎么学:dc-teng综述。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-建议">☆建议</span><span class="topic">摩擦伏特效应/DC-TENG</span></div><div class="q">普通TENG是交流要整流,DC-TENG怎么直接出直流?</div><div class="a"><b>本质:</b>半导体滑动接触界面靠内建电场,直接产生持续直流。<br><b>公式:</b>—(肖特基势垒分离载流子)。<br><b>直觉:</b>不靠&#x27;接触-分离&#x27;脉冲,而是界面持续整流。<br><b>场景:</b>免整流桥的直流TENG。<br><b>怎么学:</b>DC-TENG综述。</div></div>
+<div class="card t-建议 d-物理" data-d="物理" data-t="建议" data-core="0" data-x="麦克斯韦应力(介电弹性体驱动) 软体机器人的介电弹性体驱动器靠什么变形? 本质:可变形电容,加电压电荷互吸把薄膜压薄撑大。
+公式:驱动压强 p=ε_r·ε₀·e²(∝电场平方)。
+直觉:减薄薄膜或提高介电常数→更低电压更大形变。
+场景:你机器人方向的核心软驱动。
+怎么学:soft robotics综述;brunton。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-建议">☆建议</span><span class="topic">麦克斯韦应力(介电弹性体驱动)</span></div><div class="q">软体机器人的介电弹性体驱动器靠什么变形?</div><div class="a"><b>本质:</b>可变形电容,加电压电荷互吸把薄膜压薄撑大。<br><b>公式:</b>驱动压强 p=ε_r·ε₀·E²(∝电场平方)。<br><b>直觉:</b>减薄薄膜或提高介电常数→更低电压更大形变。<br><b>场景:</b>你机器人方向的核心软驱动。<br><b>怎么学:</b>soft robotics综述;Brunton。</div></div>
+<div class="card t-建议 d-物理" data-d="物理" data-t="建议" data-core="0" data-x="塞贝克热电(teg) 温差发电片靠什么发电?短板? 本质:温差驱动载流子从热端扩散到冷端堆电压。
+公式:v=s·δt(s塞贝克系数);效率∝优值zt。
+直觉:贴平台上很快两端温度拉平→停发,需配pcm维持温差。
+场景:热液喷口/辅助供电。
+怎么学:热电材料综述。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-建议">☆建议</span><span class="topic">塞贝克热电(TEG)</span></div><div class="q">温差发电片靠什么发电?短板?</div><div class="a"><b>本质:</b>温差驱动载流子从热端扩散到冷端堆电压。<br><b>公式:</b>V=S·ΔT(S塞贝克系数);效率∝优值ZT。<br><b>直觉:</b>贴平台上很快两端温度拉平→停发,需配PCM维持温差。<br><b>场景:</b>热液喷口/辅助供电。<br><b>怎么学:</b>热电材料综述。</div></div>
+<div class="card t-建议 d-物理" data-d="物理" data-t="建议" data-core="0" data-x="相变潜热与pcm浮力 pcm怎么靠温差驱动浮标升降?为何效率低? 本质:熔化吸大量潜热、体积变~10%驱动浮力。
+公式:潜热 q=m·l;相变温压关系 克劳修斯-克拉佩龙 dp/dt=l/(tδv)。
+直觉:潜热≫能做的功(差两个数量级)→效率天生低。
+场景:温差驱动剖面浮标。
+怎么学:ocw热力学。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-建议">☆建议</span><span class="topic">相变潜热与PCM浮力</span></div><div class="q">PCM怎么靠温差驱动浮标升降?为何效率低?</div><div class="a"><b>本质:</b>熔化吸大量潜热、体积变~10%驱动浮力。<br><b>公式:</b>潜热 Q=m·L;相变温压关系 克劳修斯-克拉佩龙 dP/dT=L/(TΔV)。<br><b>直觉:</b>潜热≫能做的功(差两个数量级)→效率天生低。<br><b>场景:</b>温差驱动剖面浮标。<br><b>怎么学:</b>OCW热力学。</div></div>
+<div class="card t-建议 d-物理" data-d="物理" data-t="建议" data-core="0" data-x="详细平衡/光伏带隙 水下光伏为何用宽带隙非晶硅?理论上限怎么来? 本质:用&#x27;进光子=出电子&#x27;算电池理论极限。
+公式:shockley-queisser极限;水下只剩蓝绿光→选带隙匹配(a-si 1.75ev)。
+直觉:用&#x27;挑食&#x27;匹配&#x27;只剩的菜&#x27;。
+场景:水下光伏。
+怎么学:光伏物理综述。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-建议">☆建议</span><span class="topic">详细平衡/光伏带隙</span></div><div class="q">水下光伏为何用宽带隙非晶硅?理论上限怎么来?</div><div class="a"><b>本质:</b>用&#x27;进光子=出电子&#x27;算电池理论极限。<br><b>公式:</b>Shockley-Queisser极限;水下只剩蓝绿光→选带隙匹配(a-Si 1.75eV)。<br><b>直觉:</b>用&#x27;挑食&#x27;匹配&#x27;只剩的菜&#x27;。<br><b>场景:</b>水下光伏。<br><b>怎么学:</b>光伏物理综述。</div></div>
+<div class="card t-建议 d-物理" data-d="物理" data-t="建议" data-core="0" data-x="卡门步态(涡街惯性收能) 鱼躲在岩石后涡流里省力,和取能啥关系? 本质:鱼/钝体在卡门涡街里借涡能保持站位、几乎不耗肌肉。
+公式:与st/锁频同源(节律匹配脱涡)。
+直觉:取能与省力是同一物理的两面。
+场景:仿生取能、fiv利用尾涡。
+怎么学:鱼类游动力学综述。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-建议">☆建议</span><span class="topic">卡门步态(涡街惯性收能)</span></div><div class="q">鱼躲在岩石后涡流里省力,和取能啥关系?</div><div class="a"><b>本质:</b>鱼/钝体在卡门涡街里借涡能保持站位、几乎不耗肌肉。<br><b>公式:</b>与St/锁频同源(节律匹配脱涡)。<br><b>直觉:</b>取能与省力是同一物理的两面。<br><b>场景:</b>仿生取能、FIV利用尾涡。<br><b>怎么学:</b>鱼类游动力学综述。</div></div>
+<div class="card t-建议 d-物理" data-d="物理" data-t="建议" data-core="0" data-x="喷射推进(动量+附加质量) 乌贼/水母喷射推进的力从哪来? 本质:喷水的反冲;快速变形还要带动周围一团水(附加质量)。
+公式:推力 f=ṁ·v_jet;有效惯性=本体质量+附加质量m_a。
+直觉:喷得越快越多→推力越大。
+场景:水母/乌贼机器人推进。
+怎么学:推进力学ocw;生物流体。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-建议">☆建议</span><span class="topic">喷射推进(动量+附加质量)</span></div><div class="q">乌贼/水母喷射推进的力从哪来?</div><div class="a"><b>本质:</b>喷水的反冲;快速变形还要带动周围一团水(附加质量)。<br><b>公式:</b>推力 F=ṁ·v_jet;有效惯性=本体质量+附加质量m_a。<br><b>直觉:</b>喷得越快越多→推力越大。<br><b>场景:</b>水母/乌贼机器人推进。<br><b>怎么学:</b>推进力学OCW;生物流体。</div></div>
+<div class="card t-建议 d-物理" data-d="物理" data-t="建议" data-core="0" data-x="lamsa慢储快放(功率放大) 螳螂虾/弹跳机构怎么瞬间爆发巨大功率? 本质:闩锁把慢输入的能量存进弹簧/双稳态,再&#x27;啪&#x27;一次释放。
+公式:峰值功率 p_peak≈e_stored/t_release(释放时间极短)。
+直觉:慢充快放→瞬时功率放大千万倍。
+场景:snap-through取能、弹跳机器人。
+怎么学:生物力学(lamsa)文献。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-建议">☆建议</span><span class="topic">LaMSA慢储快放(功率放大)</span></div><div class="q">螳螂虾/弹跳机构怎么瞬间爆发巨大功率?</div><div class="a"><b>本质:</b>闩锁把慢输入的能量存进弹簧/双稳态,再&#x27;啪&#x27;一次释放。<br><b>公式:</b>峰值功率 P_peak≈E_stored/t_release(释放时间极短)。<br><b>直觉:</b>慢充快放→瞬时功率放大千万倍。<br><b>场景:</b>snap-through取能、弹跳机器人。<br><b>怎么学:</b>生物力学(LaMSA)文献。</div></div>
+<div class="card t-建议 d-物理" data-d="物理" data-t="建议" data-core="0" data-x="边界层·生物污损·腐蚀 为何海洋器件长期会性能衰减? 本质:近壁薄层主导阻力/换热;污损与腐蚀改变表面→性能掉。
+公式:层流边界层厚 δ∝√(νx/u)。
+直觉:表面被生物/锈改变→涡脱、换热、升阻全变。
+场景:长期可靠性(污损降viv锁频、堵光伏、阻换热)。
+怎么学:ocw流体;《springer海洋工程手册》。" onclick="this.classList.toggle('open')"><div class="bz"><span class="pill d-物理">物理</span><span class="pill t-建议">☆建议</span><span class="topic">边界层·生物污损·腐蚀</span></div><div class="q">为何海洋器件长期会性能衰减?</div><div class="a"><b>本质:</b>近壁薄层主导阻力/换热;污损与腐蚀改变表面→性能掉。<br><b>公式:</b>层流边界层厚 δ∝√(νx/U)。<br><b>直觉:</b>表面被生物/锈改变→涡脱、换热、升阻全变。<br><b>场景:</b>长期可靠性(污损降VIV锁频、堵光伏、阻换热)。<br><b>怎么学:</b>OCW流体;《Springer海洋工程手册》。</div></div>
+</div>
+<p style="text-align:center;color:#9ca3af;font-size:12px;margin:24px 0">本质卡随论文增长 · 由 cards.json 生成 · 跑 build_html.py 重建</p>
+</div>
+<script>
+var D="全部",T="全部",CORE=false;
+function setD(e){D=e.dataset.d;document.querySelectorAll('#gd .chip').forEach(x=>x.classList.toggle('on',x==e));flt()}
+function setT(e){T=e.dataset.t;document.querySelectorAll('#gt .chip').forEach(x=>x.classList.toggle('on',x==e));flt()}
+function tc(){CORE=!CORE;document.getElementById('cc').classList.toggle('on',CORE);flt()}
+function flt(){var q=document.getElementById('q').value.trim().toLowerCase(),n=0;
+ document.querySelectorAll('.card').forEach(c=>{var ok=(D=='全部'||c.dataset.d==D)&&(T=='全部'||c.dataset.t==T)&&(!CORE||c.dataset.core=='1')&&(!q||c.dataset.x.indexOf(q)>=0);c.style.display=ok?'':'none';if(ok)n++});
+ document.getElementById('cnt').textContent=n+' 张';}
+function pw(){var u=+u_.value,a=+a_.value,c=+cp_.value;uv.textContent=u;av.textContent=a;cv.textContent=c;
+ var P=0.5*1000*Math.pow(u,3)*a*c;pout.textContent=P>=1?P.toFixed(1)+' W':(P*1000).toFixed(1)+' mW';}
+function re(){var u=+u2_.value,l=+l_.value;u2v.textContent=u;lv.textContent=l;var R=u*l*1e6;
+ reout.textContent='Re ≈ '+(R>=1e4?(R/1e4).toFixed(1)+'万':Math.round(R));
+ rehint.textContent=R<1000?'黏性主导(偏层流),涡不明显':(R<3e5?'水下取能常见区间(湍流、有清晰卡门涡街)':'强湍流');}
+var u_=document.getElementById('u'),a_=document.getElementById('a'),cp_=document.getElementById('cp'),u2_=document.getElementById('u2'),l_=document.getElementById('l');
+pw();re();flt();
+function plot(id,xs,ys,o){var cv=document.getElementById(id);if(!cv)return;var x=cv.getContext('2d'),W=cv.width,H=cv.height,L=36,B=20,T=8,R=8;
+ x.clearRect(0,0,W,H);function px(v){return L+(v-o.xmin)/(o.xmax-o.xmin)*(W-L-R)}function py(v){return H-B-(v-0)/(o.ymax-0)*(H-B-T)}
+ x.strokeStyle='#cbd5e1';x.lineWidth=1;x.beginPath();x.moveTo(L,T);x.lineTo(L,H-B);x.lineTo(W-R,H-B);x.stroke();
+ if(o.vline!=null){x.strokeStyle='#f59e0b';x.setLineDash([4,3]);x.beginPath();x.moveTo(px(o.vline),T);x.lineTo(px(o.vline),H-B);x.stroke();x.setLineDash([])}
+ x.strokeStyle=o.color||'#2563eb';x.lineWidth=2;x.beginPath();for(var i=0;i<xs.length;i++){var X=px(xs[i]),Y=py(ys[i]);i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke();
+ x.fillStyle='#9ca3af';x.font='10px sans-serif';x.fillText(o.xlabel||'',W-R-90,H-6);x.fillText(o.ylabel||'',3,T+9)}
+function d1(){var z=+document.getElementById('z').value;document.getElementById('zv').textContent=z.toFixed(2);var xs=[],ys=[],ym=0;
+ for(var r=0;r<=3.0001;r+=0.03){var M=1/Math.sqrt(Math.pow(1-r*r,2)+Math.pow(2*z*r,2));xs.push(r);ys.push(M);if(M>ym)ym=M}
+ plot('c1',xs,ys,{xmin:0,xmax:3,ymax:Math.min(ym*1.1,14),vline:1,color:'#2563eb',xlabel:'频率比 ω/ωn',ylabel:'放大'})}
+function d2(){var tc=+document.getElementById('tc').value;document.getElementById('tcv').textContent=tc;var Tc=tc+273.15,xs=[],ys=[];
+ for(var dT=1;dT<=60;dT+=1){xs.push(dT);ys.push((1-Tc/(Tc+dT))*100)}
+ plot('c2',xs,ys,{xmin:0,xmax:60,ymax:20,vline:20,color:'#059669',xlabel:'温差 ΔT(°C)',ylabel:'η%'})}
+function d3(){var xs=[],ys=[];for(var k=-2;k<=2.0001;k+=0.04){var rl=Math.pow(10,k);xs.push(k);ys.push(rl/Math.pow(1+rl,2))}
+ plot('c3',xs,ys,{xmin:-2,xmax:2,ymax:0.28,vline:0,color:'#7c3aed',xlabel:'log10(负载/内阻)',ylabel:'P'})}
+d1();d2();d3();
+</script></body></html>
